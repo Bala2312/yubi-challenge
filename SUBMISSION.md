@@ -3,7 +3,7 @@
 **Candidate Name:** Balasubramaniam V
 **Institution & Roll Identifier:** Vellore Institute of Technology, Vellore | Reg. No. 23BDS0303 (NEO ID: R4V3X4O1)
 **GitHub Repository Link:** https://github.com/Bala2312/yubi-challenge
-**Target Commit Hash:** `[COMMIT SHA]`
+**Target Commit Hash:** `accddc3ea117e20e7c5c467ca271224b8b4d2586`
 
 ## 1. Problem Definition
 Audit ~100,000 daily autonomous voice-agent calls for policy violations (prompt injection, unsafe advice, PII leakage, coercive collections, escalation failures…) with **verifiable guarantees**, measured uncertainty, and human review where the system is unsure. Policies are configurable assumptions, not claims about Yubi's internal rules.
