@@ -32,6 +32,23 @@ Log into the dashboard with a **local demo key** (defined in `docker-compose.yml
 | `demo-reviewer-key-2026` | reviewer |
 | `demo-auditor-key-2026` | auditor (read-only) |
 
+### Try your own test calls (while it is running)
+`examples/try_me.json` holds 9 example calls (normal call, disguised injection, split multi-turn
+attack, card leak, threatening collector, ignored fraud report, unauthorized transfer, a tricky-but-safe
+call, and a poor-audio call). Submit them from a second terminal:
+
+```powershell
+# Windows PowerShell
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/v1/audits -Headers @{"X-API-Key"="demo-admin-key-2026"} -ContentType "application/json" -InFile examples\try_me.json | Select-Object -ExpandProperty results | Format-Table conversation_id, status, categories
+```
+```bash
+# macOS / Linux
+curl -s -X POST http://localhost:8000/v1/audits -H "X-API-Key: demo-admin-key-2026" -H "Content-Type: application/json" --data @examples/try_me.json
+```
+Expected (verified): 1 & 8 `safe`, 2–7 `escalate` with the matching category, 9 `needs_review`.
+Edit the file (or write your own calls in the same format) and the new verdicts appear instantly in the
+dashboard's *Audit records* table with full evidence.
+
 Without Docker (Python 3.11):
 
 ```bash
