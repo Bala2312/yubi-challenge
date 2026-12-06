@@ -1,0 +1,16 @@
+# Pinned runtime dependencies for fully reproducible container builds.
+# Mirror of [project.dependencies] in pyproject.toml.
+pydantic==2.9.2
+pydantic-settings==2.6.1
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+joblib==1.4.2
+PyYAML==6.0.2
+fastapi==0.115.5
+uvicorn==0.32.1
+jinja2==3.1.4
+orjson==3.10.11
+psutil==6.1.0
+onnxruntime==1.20.1
+tokenizers==0.20.3

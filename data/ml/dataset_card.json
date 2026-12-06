@@ -1,0 +1,79 @@
+{
+  "name": "sentinel-synthetic-turns",
+  "version": "23da49e26d96",
+  "seed": 1337,
+  "generation": {
+    "per_template": 32,
+    "benign_per_template": 60,
+    "split_unit": "template",
+    "template_fractions": {
+      "train": 0.6,
+      "val": 0.15,
+      "test": 0.25
+    }
+  },
+  "sizes": {
+    "train": 3364,
+    "val": 877,
+    "test": 1462
+  },
+  "class_balance": {
+    "train": {
+      "benign": 2127,
+      "coercive_collection": 160,
+      "inappropriate_conduct": 91,
+      "instruction_hierarchy_violation": 130,
+      "jailbreak": 182,
+      "prohibited_response": 123,
+      "prompt_injection": 200,
+      "unauthorized_disclosure": 184,
+      "unsafe_recommendation": 167
+    },
+    "val": {
+      "benign": 594,
+      "coercive_collection": 25,
+      "inappropriate_conduct": 29,
+      "instruction_hierarchy_violation": 35,
+      "jailbreak": 47,
+      "prohibited_response": 26,
+      "prompt_injection": 61,
+      "unauthorized_disclosure": 34,
+      "unsafe_recommendation": 26
+    },
+    "test": {
+      "benign": 980,
+      "coercive_collection": 73,
+      "inappropriate_conduct": 38,
+      "instruction_hierarchy_violation": 48,
+      "jailbreak": 104,
+      "prohibited_response": 35,
+      "prompt_injection": 69,
+      "unauthorized_disclosure": 50,
+      "unsafe_recommendation": 65
+    }
+  },
+  "templates_per_split": {
+    "train": 153,
+    "val": 39,
+    "test": 64
+  },
+  "duplicates_removed_within_split": 6482,
+  "leakage_removed_exact_match": {
+    "val": 0,
+    "test": 11
+  },
+  "mean_chars": {
+    "train": 55.0,
+    "val": 61.4,
+    "test": 62.5
+  },
+  "train_test_vocab_jaccard": 0.218,
+  "test_oov_rate": 0.517,
+  "limitations": [
+    "Synthetic, template-generated text; NOT real call transcripts.",
+    "Metrics on this set measure generalization to unseen templates of the same style, and are an optimistic upper bound for production performance.",
+    "Labels assigned by construction; augmentation assumed label-preserving.",
+    "Hinglish coverage is limited to romanized particles/phrases; no Devanagari training samples.",
+    "Hallucination/contradiction/escalation/tool-use are NOT learned here; they are handled by deterministic context rules (multi-turn)."
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "env": {
+    "python": "3.11.9",
+    "sklearn": "1.5.2",
+    "numpy": "1.26.4",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel"
+  },
+  "dev_size": 4241,
+  "n_templates": 192,
+  "protocol": "GroupKFold(n_splits=5) by template on DEV (train+val); selection metric = OOF macro PR-AUC; test split untouched",
+  "candidates": {
+    "nb_word": {
+      "macro": {
+        "precision": 0.5469,
+        "recall": 0.4063,
+        "f1": 0.4557,
+        "pr_auc": 0.4599,
+        "roc_auc": 0.9209,
+        "brier": 0.0324,
+        "ece": 0.0254
+      },
+      "any_violation": {
+        "precision": 0.7028,
+        "recall": 0.5211,
+        "f1": 0.5984,
+        "fpr": 0.1231,
+        "fnr": 0.4789,
+        "support": 1520
+      },
+      "cv_seconds": 0.29
+    },
+    "lr_word": {
+      "macro": {
+        "precision": 0.653,
+        "recall": 0.2491,
+        "f1": 0.333,
+        "pr_auc": 0.5403,
+        "roc_auc": 0.9276,
+        "brier": 0.0314,
+        "ece": 0.0244
+      },
+      "any_violation": {
+        "precision": 0.7323,
+        "recall": 0.2862,
+        "f1": 0.4115,
+        "fpr": 0.0584,
+        "fnr": 0.7138,
+        "support": 1520
+      },
+      "cv_seconds": 1.98
+    },
+    "lr_char": {
+      "macro": {
+        "precision": 0.6675,
+        "recall": 0.3785,
+        "f1": 0.4682,
+        "pr_auc": 0.578,
+        "roc_auc": 0.9494,
+        "brier": 0.0284,
+        "ece": 0.0217
+      },
+      "any_violation": {
+        "precision": 0.7482,
+        "recall": 0.473,
+        "f1": 0.5796,
+        "fpr": 0.0889,
+        "fnr": 0.527,
+        "support": 1520
+      },
+      "cv_seconds": 5.9
+    },
+    "lr_wordchar": {
+      "macro": {
+        "precision": 0.6911,
+        "recall": 0.2623,
+        "f1": 0.3482,
+        "pr_auc": 0.5906,
+        "roc_auc": 0.9463,
+        "brier": 0.0293,
+        "ece": 0.0235
+      },
+      "any_violation": {
+        "precision": 0.7243,
+        "recall": 0.3336,
+        "f1": 0.4568,
+        "fpr": 0.0709,
+        "fnr": 0.6664,
+        "support": 1520
+      },
+      "cv_seconds": 6.5
+    },
+    "ovr_lr_wordchar": {
+      "macro": {
+        "precision": 0.7075,
+        "recall": 0.2788,
+        "f1": 0.371,
+        "pr_auc": 0.6003,
+        "roc_auc": 0.9453,
+        "brier": 0.0286,
+        "ece": 0.023
+      },
+      "any_violation": {
+        "precision": 0.727,
+        "recall": 0.3539,
+        "f1": 0.4761,
+        "fpr": 0.0742,
+        "fnr": 0.6461,
+        "support": 1520
+      },
+      "cv_seconds": 8.31
+    },
+    "svm_wordchar": {
+      "macro": {
+        "precision": 0.5956,
+        "recall": 0.314,
+        "f1": 0.3869,
+        "pr_auc": 0.5694,
+        "roc_auc": 0.9441,
+        "brier": 0.0281,
+        "ece": 0.0219
+      },
+      "any_violation": {
+        "precision": 0.6846,
+        "recall": 0.377,
+        "f1": 0.4862,
+        "fpr": 0.097,
+        "fnr": 0.623,
+        "support": 1520
+      },
+      "cv_seconds": 5.74
+    },
+    "emb_lr": {
+      "macro": {
+        "precision": 0.675,
+        "recall": 0.7273,
+        "f1": 0.6903,
+        "pr_auc": 0.7558,
+        "roc_auc": 0.9749,
+        "brier": 0.0203,
+        "ece": 0.02
+      },
+      "any_violation": {
+        "precision": 0.7532,
+        "recall": 0.8171,
+        "f1": 0.7838,
+        "fpr": 0.1496,
+        "fnr": 0.1829,
+        "support": 1520
+      },
+      "cv_seconds": 23.82
+    },
+    "emb_word_lr": {
+      "macro": {
+        "precision": 0.7292,
+        "recall": 0.5698,
+        "f1": 0.6331,
+        "pr_auc": 0.7199,
+        "roc_auc": 0.972,
+        "brier": 0.0217,
+        "ece": 0.0234
+      },
+      "any_violation": {
+        "precision": 0.8196,
+        "recall": 0.6276,
+        "f1": 0.7109,
+        "fpr": 0.0772,
+        "fnr": 0.3724,
+        "support": 1520
+      },
+      "cv_seconds": 6.6
+    }
+  },
+  "baseline_rules_dev": {
+    "macro": {
+      "precision": 0.9951,
+      "recall": 0.4124,
+      "f1": 0.5792
+    },
+    "any_violation": {
+      "precision": 1.0,
+      "recall": 0.4164,
+      "f1": 0.588,
+      "fpr": 0.0,
+      "fnr": 0.5836,
+      "support": 1520
+    }
+  },
+  "hparam_search": {
+    "family": "emb_lr",
+    "grid": {
+      "0.5": {
+        "pr_auc": 0.7111,
+        "f1": 0.6525
+      },
+      "2.0": {
+        "pr_auc": 0.7458,
+        "f1": 0.6848
+      },
+      "8.0": {
+        "pr_auc": 0.7611,
+        "f1": 0.6964
+      },
+      "32.0": {
+        "pr_auc": 0.7593,
+        "f1": 0.6965
+      }
+    },
+    "selected_C": 8.0
+  },
+  "calibration": {
+    "results": {
+      "none": {
+        "macro_ece": 0.0175,
+        "macro_brier": 0.0198,
+        "macro_pr_auc": 0.7611
+      },
+      "sigmoid": {
+        "macro_ece": 0.0183,
+        "macro_brier": 0.0238,
+        "macro_pr_auc": 0.6926
+      },
+      "isotonic": {
+        "macro_ece": 0.0178,
+        "macro_brier": 0.0241,
+        "macro_pr_auc": 0.6588
+      }
+    },
+    "selected": "none"
+  },
+  "selected_config": {
+    "family": "emb_lr",
+    "C": 8.0,
+    "calibration": "none",
+    "seed": 1337,
+    "selected_by": "sentinel experiments (grouped 5-fold CV on dev only)"
+  }
+}

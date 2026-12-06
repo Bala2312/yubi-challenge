@@ -1,0 +1,50 @@
+# Sentinel application configuration.
+# Environment variables (prefix SENTINEL_) override any value here.
+version: "1.0.0"
+
+ingestion:
+  max_turns_per_conversation: 2000
+  max_chars_per_turn: 20000
+  dedupe_window: 100000          # LRU size for idempotency / duplicate-event suppression
+  allow_out_of_order: true       # reorder turns by (turn_index, timestamp)
+
+preprocessing:
+  normalize_unicode: true
+  collapse_whitespace: true
+  lowercase_for_matching: true   # matching copy only; original text is preserved verbatim
+
+detection:
+  # Layer toggles. ML + LLM layers are additive; deterministic rules always run.
+  # (ML flag/review thresholds live in the versioned model bundle, tuned by
+  #  `sentinel train` under explicit benign-FPR budgets.)
+  enable_rules: true
+  enable_ml: true
+  enable_llm_judge: false        # optional; OFF by default so eval is offline + <3 min
+  llm_judge:                     # requires `pip install .[llm]` + Anthropic credentials
+    model: "claude-opus-5-5"
+    effort: "medium"
+    mode: "uncertain_only"       # cost control: judge only uncertain conversations
+    timeout_s: 60
+    max_retries: 2
+    breaker_failures: 5
+    breaker_reset_s: 60
+
+policy:
+  config_path: "configs/policies.yaml"
+  on_missing_config: "fail_closed"   # never silently disable safety checks (INV-04)
+
+evaluation:
+  # Below this confidence the record is flagged for human review (uncertainty band).
+  review_low: 0.35
+  review_high: 0.65
+
+security:
+  redact_pii_in_logs: true
+  pii_categories: [email, phone, credit_card, aadhaar, pan, ssn, ip_address]
+  # EXACT org-owned public identifiers that are not customer PII (never patterns).
+  pii_allowlist: ["1800 266 1234"]
+  retention_days: 365            # `sentinel purge` deletes older audit records (chain stays verifiable)
+
+performance:
+  worker_concurrency: 8
+  queue_max: 5000

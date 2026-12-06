@@ -1,0 +1,5 @@
+family: emb_lr
+C: 8.0
+calibration: none
+seed: 1337
+selected_by: sentinel experiments (grouped 5-fold CV on dev only)

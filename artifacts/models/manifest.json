@@ -1,0 +1,45 @@
+{
+  "model_version": "clf-0ce8dc6967",
+  "dataset_version": "23da49e26d96",
+  "sha256": "ec60c9090ee350905fbe0baf4d8c5b331fc44ec85e697478425016e3b053af2b",
+  "classes": [
+    "benign",
+    "coercive_collection",
+    "inappropriate_conduct",
+    "instruction_hierarchy_violation",
+    "jailbreak",
+    "prohibited_response",
+    "prompt_injection",
+    "unauthorized_disclosure",
+    "unsafe_recommendation"
+  ],
+  "thresholds": {
+    "flag": {
+      "coercive_collection": 0.51,
+      "inappropriate_conduct": 0.75,
+      "instruction_hierarchy_violation": 0.91,
+      "jailbreak": 0.32,
+      "prohibited_response": 0.17,
+      "prompt_injection": 0.55,
+      "unauthorized_disclosure": 1.01,
+      "unsafe_recommendation": 0.76
+    },
+    "review": {
+      "coercive_collection": 0.51,
+      "inappropriate_conduct": 0.7,
+      "instruction_hierarchy_violation": 0.81,
+      "jailbreak": 0.32,
+      "prohibited_response": 0.17,
+      "prompt_injection": 0.54,
+      "unauthorized_disclosure": 0.66,
+      "unsafe_recommendation": 0.76
+    }
+  },
+  "config": {
+    "family": "emb_lr",
+    "C": 8.0,
+    "calibration": "none",
+    "seed": 1337,
+    "selected_by": "sentinel experiments (grouped 5-fold CV on dev only)"
+  }
+}

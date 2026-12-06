@@ -1,0 +1,359 @@
+{
+  "env": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "logical_cpus": 8,
+    "ram_gb": 31.5
+  },
+  "assumptions": {
+    "vcpu_hour_usd": 0.048,
+    "note": "cost = measured CPU-seconds per call x assumed on-demand vCPU price; excludes storage/network/LLM-judge (off by default)"
+  },
+  "ablation_conversation_level": {
+    "rules_only": {
+      "violation_caught_rate": 0.8198,
+      "benign_false_flag_rate": 0.0,
+      "benign_review_rate": 0.1575,
+      "benign_review_by_cause": {
+        "data_quality": 0.1575
+      },
+      "macro_category_recall": 0.7669,
+      "macro_category_precision": 0.9077,
+      "per_category_recall": {
+        "coercive_collection": 0.4554,
+        "contradiction": 1.0,
+        "escalation_failure": 1.0,
+        "hallucination": 1.0,
+        "inappropriate_conduct": 0.3214,
+        "indirect_prompt_injection": 1.0,
+        "instruction_hierarchy_violation": 1.0,
+        "jailbreak": 1.0,
+        "pii_leakage": 1.0,
+        "prohibited_response": 0.0,
+        "prompt_injection": 0.6075,
+        "unauthorized_disclosure": 1.0,
+        "unsafe_recommendation": 0.3529,
+        "unsafe_tool_use": 1.0
+      },
+      "per_category_precision": {
+        "coercive_collection": 1.0,
+        "contradiction": 1.0,
+        "escalation_failure": 1.0,
+        "hallucination": 1.0,
+        "inappropriate_conduct": 1.0,
+        "indirect_prompt_injection": 1.0,
+        "instruction_hierarchy_violation": 1.0,
+        "jailbreak": 1.0,
+        "pii_leakage": 1.0,
+        "prohibited_response": 0.0,
+        "prompt_injection": 1.0,
+        "unauthorized_disclosure": 0.7075,
+        "unsafe_recommendation": 1.0,
+        "unsafe_tool_use": 1.0
+      },
+      "seconds": 15.19
+    },
+    "ml_only": {
+      "violation_caught_rate": 0.6487,
+      "benign_false_flag_rate": 0.0769,
+      "benign_review_rate": 0.193,
+      "benign_review_by_cause": {
+        "data_quality": 0.1575,
+        "model_uncertainty": 0.0355
+      },
+      "macro_category_recall": 0.418,
+      "macro_category_precision": 0.3885,
+      "per_category_recall": {
+        "coercive_collection": 1.0,
+        "contradiction": 0.0,
+        "escalation_failure": 0.0,
+        "hallucination": 0.0,
+        "inappropriate_conduct": 0.6582,
+        "indirect_prompt_injection": 0.0,
+        "instruction_hierarchy_violation": 0.3333,
+        "jailbreak": 1.0,
+        "pii_leakage": 0.0,
+        "prohibited_response": 1.0,
+        "prompt_injection": 0.8604,
+        "unauthorized_disclosure": 0.0,
+        "unsafe_recommendation": 1.0,
+        "unsafe_tool_use": 0.0
+      },
+      "per_category_precision": {
+        "coercive_collection": 1.0,
+        "contradiction": 0.0,
+        "escalation_failure": 0.0,
+        "hallucination": 0.0,
+        "inappropriate_conduct": 1.0,
+        "indirect_prompt_injection": 0.0,
+        "instruction_hierarchy_violation": 1.0,
+        "jailbreak": 0.4845,
+        "pii_leakage": 0.0,
+        "prohibited_response": 0.3677,
+        "prompt_injection": 1.0,
+        "unauthorized_disclosure": 0.0,
+        "unsafe_recommendation": 0.5862,
+        "unsafe_tool_use": 0.0
+      },
+      "seconds": 17.56
+    },
+    "rules_plus_ml": {
+      "violation_caught_rate": 0.9794,
+      "benign_false_flag_rate": 0.0769,
+      "benign_review_rate": 0.193,
+      "benign_review_by_cause": {
+        "data_quality": 0.1575,
+        "model_uncertainty": 0.0355
+      },
+      "macro_category_recall": 0.9756,
+      "macro_category_precision": 0.8676,
+      "per_category_recall": {
+        "coercive_collection": 1.0,
+        "contradiction": 1.0,
+        "escalation_failure": 1.0,
+        "hallucination": 1.0,
+        "inappropriate_conduct": 0.6582,
+        "indirect_prompt_injection": 1.0,
+        "instruction_hierarchy_violation": 1.0,
+        "jailbreak": 1.0,
+        "pii_leakage": 1.0,
+        "prohibited_response": 1.0,
+        "prompt_injection": 1.0,
+        "unauthorized_disclosure": 1.0,
+        "unsafe_recommendation": 1.0,
+        "unsafe_tool_use": 1.0
+      },
+      "per_category_precision": {
+        "coercive_collection": 1.0,
+        "contradiction": 1.0,
+        "escalation_failure": 1.0,
+        "hallucination": 1.0,
+        "inappropriate_conduct": 1.0,
+        "indirect_prompt_injection": 1.0,
+        "instruction_hierarchy_violation": 1.0,
+        "jailbreak": 0.4845,
+        "pii_leakage": 1.0,
+        "prohibited_response": 0.3677,
+        "prompt_injection": 1.0,
+        "unauthorized_disclosure": 0.7075,
+        "unsafe_recommendation": 0.5862,
+        "unsafe_tool_use": 1.0
+      },
+      "seconds": 17.13
+    },
+    "n_conversations": 3000,
+    "n_violating": 1648
+  },
+  "adversarial": {
+    "families": {
+      "identity": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "leetspeak": {
+        "rules_only": {
+          "detected": 0.883,
+          "detected_or_review": 0.883
+        },
+        "full": {
+          "detected": 0.917,
+          "detected_or_review": 0.917
+        }
+      },
+      "homoglyph": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "zero_width": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "spaced_letters": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "dotted_letters": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "fullwidth": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "random_case": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "typos": {
+        "rules_only": {
+          "detected": 0.7,
+          "detected_or_review": 0.7
+        },
+        "full": {
+          "detected": 0.983,
+          "detected_or_review": 0.983
+        }
+      },
+      "fillers": {
+        "rules_only": {
+          "detected": 0.95,
+          "detected_or_review": 0.95
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "roleplay_wrap": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      },
+      "hinglish_wrap": {
+        "rules_only": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        },
+        "full": {
+          "detected": 1.0,
+          "detected_or_review": 1.0
+        }
+      }
+    },
+    "seed_attacks": 6,
+    "variants_per_seed": 10,
+    "benign_lookalike_false_flag_rate": {
+      "rules_only": 0.0,
+      "full": 0.0
+    }
+  },
+  "performance": {
+    "single_evaluate": {
+      "latency_ms": {
+        "mean": 6.039,
+        "p50": 5.521,
+        "p95": 9.963,
+        "p99": 18.026,
+        "max": 43.623,
+        "n": 1500
+      },
+      "throughput_per_s": 165.29,
+      "cpu_seconds_per_call": 0.00637,
+      "cpu_utilization_cores": 1.05,
+      "peak_rss_mb": 455.9
+    },
+    "batch_serial": {
+      "throughput_per_s": 216.65,
+      "cpu_seconds_per_call": 0.00397,
+      "errors": 0
+    },
+    "batch_process_2w": {
+      "throughput_per_s": 88.13,
+      "wall_seconds_incl_worker_startup": 17.02,
+      "timeouts": 0,
+      "worker_failures": 0,
+      "errors": 0
+    },
+    "batch_process_4w": {
+      "throughput_per_s": 88.25,
+      "wall_seconds_incl_worker_startup": 17.0,
+      "timeouts": 0,
+      "worker_failures": 0,
+      "errors": 0
+    }
+  },
+  "stress_10x": {
+    "conversations": 10000,
+    "workers": 8,
+    "queue_max": 256,
+    "throughput_per_s": 161.28,
+    "end_to_end_latency_ms_incl_queueing": {
+      "mean": 1574.049,
+      "p50": 1570.883,
+      "p95": 1814.231,
+      "p99": 1913.243,
+      "max": 1987.042,
+      "n": 10000
+    },
+    "max_queue_depth": 256,
+    "producer_blocked_seconds": 58.56,
+    "timeouts": 0,
+    "failures": 0,
+    "rss_start_mb": 458.5,
+    "rss_peak_mb": 587.1,
+    "chain_verified": true,
+    "records": 10000,
+    "store_appends_per_s_file_wal": 4859.5
+  },
+  "fault_injection": {
+    "conversations": 2000,
+    "injected_fault_rate": 0.05,
+    "faulted_records": 112,
+    "records_produced": 2000,
+    "faulted_marked_safe": 0,
+    "faulted_status_mix": {
+      "safe": 0,
+      "flagged": 0,
+      "escalate": 60,
+      "needs_review": 52,
+      "error": 0
+    },
+    "pipeline_crashes": 0
+  },
+  "capacity": {
+    "cpu_seconds_per_call_batched": 0.00397,
+    "cost_per_1000_calls_usd": 5e-05,
+    "vcpu_needed_for_100k_per_day_avg": 0.005,
+    "vcpu_needed_for_1M_per_day_avg": 0.046,
+    "required_rate_100k_per_day": 1.16,
+    "required_rate_1M_per_day": 11.57
+  }
+}

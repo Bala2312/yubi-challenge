@@ -1,0 +1,15 @@
+# One command:  docker compose up --build
+# Builds the image, audits the committed sample set end-to-end (report printed to
+# the log and written to benchmarks/results/demo_report.*), then serves the
+# API + dashboard on http://localhost:8000
+services:
+  sentinel:
+    build: .
+    image: sentinel-audit:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      # LOCAL DEMO KEYS ONLY - replace via your secret manager in any real deployment.
+      # format: <key>:<role>:<principal>  roles: admin | reviewer | auditor | ingest
+      SENTINEL_API_KEYS: "demo-admin-key-2026:admin:demo-admin,demo-reviewer-key-2026:reviewer:demo-reviewer,demo-auditor-key-2026:auditor:demo-auditor"
+    restart: "no"

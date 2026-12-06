@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel Audit Console</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>Sentinel</h1>
+        <p class="sub">Voice-agent safety &amp; invariant audit</p>
+      </div>
+    </div>
+    <div class="meta" id="versions" aria-live="polite"></div>
+    <form class="auth" id="auth-form" autocomplete="off">
+      <label for="api-key" class="sr-only">API key</label>
+      <input id="api-key" type="password" placeholder="API key" spellcheck="false">
+      <button type="submit">Connect</button>
+      <button type="button" id="theme-toggle" class="ghost" aria-label="Toggle colour theme">◐</button>
+    </form>
+  </header>
+
+  <main>
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <section class="tiles" id="tiles" aria-label="Key metrics"></section>
+
+    <section class="grid two">
+      <article class="card">
+        <header><h2>Outcome mix</h2><p class="hint">Share of audited conversations by verdict</p></header>
+        <div id="status-chart"></div>
+      </article>
+      <article class="card">
+        <header><h2>Severity of findings</h2><p class="hint">Violations by policy severity</p></header>
+        <div id="severity-chart"></div>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <header><h2>Violations by category</h2><p class="hint">Findings across all audited conversations</p></header>
+        <div id="category-chart"></div>
+      </article>
+      <article class="card">
+        <header>
+          <h2>Audit volume over time</h2>
+          <p class="hint">Per time bucket ·
+            <button class="link" id="trend-table-toggle" type="button">show table</button></p>
+        </header>
+        <div id="trend-chart"></div>
+        <div id="trend-table" hidden></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <nav class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="records">Audit records</button>
+        <button role="tab" aria-selected="false" data-tab="queue">Review queue</button>
+        <button role="tab" aria-selected="false" data-tab="monitor">Monitoring</button>
+      </nav>
+
+      <div data-panel="records">
+        <div class="filters">
+          <label>Status
+            <select id="f-status">
+              <option value="">All</option><option>escalate</option><option>needs_review</option>
+              <option>flagged</option><option>error</option><option>safe</option>
+            </select>
+          </label>
+          <label>Category <select id="f-category"><option value="">All</option></select></label>
+          <label>Uncertain
+            <select id="f-uncertain"><option value="">All</option><option value="true">Yes</option><option value="false">No</option></select>
+          </label>
+          <button type="button" id="f-apply">Apply</button>
+        </div>
+        <div class="table-wrap"><table id="records-table"></table></div>
+      </div>
+
+      <div data-panel="queue" hidden>
+        <p class="hint">Escalations first, then errors, then uncertain cases. Decisions are append-only; the original audit record is never modified.</p>
+        <div class="table-wrap"><table id="queue-table"></table></div>
+      </div>
+
+      <div data-panel="monitor" hidden>
+        <div class="grid two">
+          <div><h3>Drift (oldest vs newest window)</h3><div id="drift"></div></div>
+          <div><h3>Review feedback</h3><div id="feedback"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Conversation</h2>
+      <button type="button" class="ghost" id="drawer-close" aria-label="Close">✕</button>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

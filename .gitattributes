@@ -1,0 +1,9 @@
+# Keep LF line endings in the repository and in every checkout (incl. Windows),
+# so the Dockerfile, Makefile and scripts behave identically everywhere.
+* text=auto eol=lf
+
+# Binary artifacts: never touch.
+*.joblib binary
+*.onnx binary
+*.png binary
+*.db binary

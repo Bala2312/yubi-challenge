@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.log
+
+# Runtime state (recreated by every run)
+artifacts/runs/
+# Embedding weights: 90MB, downloaded + SHA-256 verified by `sentinel fetch-models`
+artifacts/embeddings/
+# Original assignment sheet scans: kept locally, not published.
+docs/assignment/
+
+# Generated ad-hoc data (sample + ML splits ARE committed)
+data/generated/
+benchmarks/results/_bench_store.db*
+
+# NOTE: artifacts/models/ (28KB trained classifier + manifest with SHA-256) IS
+# committed so builds are fast and the evaluated model is exactly the shipped one.
